@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>520 · 给最爱的你</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top, #ff9ab7 0%, #ff5f8f 38%, #8a1d4f 100%);
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .card {
+      width: min(92vw, 430px);
+      padding: 34px 24px 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 80px rgba(92, 8, 47, 0.35);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      animation: fadeUp 1.2s ease both;
+      z-index: 2;
+    }
+
+    .date {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .subtitle {
+      font-size: 17px;
+      line-height: 1.8;
+      opacity: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .typing {
+      min-height: 124px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 18px;
+      line-height: 1.8;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 20px;
+      margin-left: 3px;
+      background: #fff;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #d61f5a;
+      background: #fff;
+      box-shadow: 0 12px 24px rgba(91, 4, 42, 0.22);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+      box-shadow: 0 7px 18px rgba(91, 4, 42, 0.2);
+    }
+
+    .love-note {
+      display: none;
+      margin-top: 22px;
+      font-size: 20px;
+      line-height: 1.7;
+      animation: pop 0.6s ease both;
+    }
+
+    .heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      transform: rotate(45deg);
+      opacity: 0.82;
+      animation: floatUp 7s linear forwards;
+      pointer-events: none;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .heart::before {
+      left: -8px;
+      top: 0;
+    }
+
+    .heart::after {
+      left: 0;
+      top: -8px;
+    }
+
+    .big-heart {
+      font-size: 66px;
+      margin-bottom: 12px;
+      animation: heartbeat 1.3s infinite;
+    }
+
+    .music-tip {
+      margin-top: 18px;
+      font-size: 12px;
+      opacity: 0.75;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      60% { transform: scale(1); }
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translate(-50%, 30vh) rotate(45deg) scale(0.6);
+        opacity: 0;
+      }
+      10% { opacity: 0.9; }
+      to {
+        transform: translate(var(--x), -70vh) rotate(45deg) scale(var(--s));
+        opacity: 0;
+      }
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.86); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="big-heart">💗</div>
+      <div class="date">520 · 我爱你</div>
+      <h1>亲爱的老婆</h1>
+      <p class="subtitle">今天想认真又浪漫地告诉你一件事：</p>
+      <div class="typing" id="typing"></div>
+      <span class="cursor"></span>
+
+      <div class="button-row">
+        <button onclick="showLove()">点这里收下我的爱</button>
+      </div>
+
+      <div class="love-note" id="loveNote">
+        老婆，520快乐。<br />
+        往后的每一天，我都想牵着你的手，<br />
+        把平凡日子过成只属于我们的浪漫。<br />
+        我爱你，不止今天。💞
+      </div>
+
+      <div class="music-tip">提示：手机打开后点一下页面，会有小爱心飘起来。</div>
+    </section>
+  </main>
+
+  <script>
+    // 这里可以改成你老婆的名字，比如："宝宝"、"老婆大人"、"小敏"
+    const wifeName = "老婆";
+
+    const message = `${wifeName}：\n\n遇见你，是我最幸运的事。\n谢谢你陪我把柴米油盐过成诗，\n也谢谢你让我懂得，\n家不是一个地方，\n而是有你在的地方。\n\n520，我想对你说：我爱你。`;
+
+    const typingBox = document.getElementById("typing");
+    let index = 0;
+
+    function typeText() {
+      if (index <= message.length) {
+        typingBox.textContent = message.slice(0, index);
+        index++;
+        setTimeout(typeText, 75);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.setProperty("--x", (Math.random() * 220 - 110) + "px");
+      heart.style.setProperty("--s", Math.random() * 1.4 + 0.6);
+      heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    function showLove() {
+      document.getElementById("loveNote").style.display = "block";
+      for (let i = 0; i < 36; i++) {
+        setTimeout(createHeart, i * 70);
+      }
+      if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+    }
+
+    document.body.addEventListener("click", () => {
+      for (let i = 0; i < 5; i++) createHeart();
+    });
+
+    setInterval(createHeart, 700);
+    typeText();
+  </script>
+</body>
+</html>
